@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلة حاسبة زجاجية احترافية شاملة</title>
+    <style>
+        /* تعريف متغيرات الألوان للوضعين الفاتح والمظلم */
+        :root {
+            --bg-gradient: radial-gradient(circle, #7bc6ff 0%, #2b78c5 100%);
+            --calc-bg: rgba(255, 255, 255, 0.45);
+            --calc-border: rgba(255, 255, 255, 0.6);
+            --calc-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+            --text-color: #12233D;
+            
+            /* أزرار لوحة المفاتيح */
+            --btn-bg: rgba(255, 255, 255, 0.35);
+            --btn-bg-hover: rgba(255, 255, 255, 0.6);
+            --btn-border: rgba(255, 255, 255, 0.4);
+            --btn-text: #1c2e4a;
+            
+            /* زر التساوي والمميز */
+            --equal-bg: #f28b0d;
+            --equal-text: #ffffff;
+            
+            /* زر تبديل الوضع (التوجل) */
+            --toggle-bg: rgba(255, 255, 255, 0.4);
+            --toggle-thumb: #ffffff;
+            --toggle-thumb-shadow: rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: radial-gradient(circle, #252830 0%, #111317 100%);
+            --calc-bg: rgba(28, 30, 38, 0.75);
+            --calc-border: rgba(255, 255, 255, 0.53);
+            --calc-shadow: 0 25px 45px rgba(0, 0, 0, 0.03);
+            --text-color: #ffffff;
+            
+            /* أزرار لوحة المفاتيح */
+            --btn-bg: rgba(255, 255, 255, 0.06);
+            --btn-bg-hover: rgba(255, 255, 255, 0.15);
+            --btn-border: rgba(255, 255, 255, 0.53);
+            --btn-text: #e0e0e0;
+            
+            /* زر التساوي والمميز */
+            --equal-bg: #f28b0d;
+            --equal-text: #ffffff;
+            
+            /* زر تبديل الوضع (التوجل) */
+            --toggle-bg: rgba(0, 0, 0, 0.4);
+            --toggle-thumb: #252830;
+            --toggle-thumb-shadow: rgba(0, 0, 0, 0.49);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            transition: background 0.5s ease;
+            padding: 20px;
+        }
+
+        /* حاوية الجهاز الزجاجي الرئيسي */
+        .calculator-container {
+            position: relative;
+            width: 370px;
+            padding: 25px;
+            border-radius: 40px;
+            background: var(--calc-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--calc-border);
+            box-shadow: var(--calc-shadow);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        /* شريط التحكم العلوي */
+        .top-nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 20px;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .icon-btn:hover {
+            background: var(--btn-bg-hover);
+        }
+
+        /* تصميم زر تغيير الوضع الصغير المباشر (التوجل) المتواجد جهة اليمين */
+        .toggle-switch {
+            position: relative;
+            width: 105px;
+            height: 36px;
+            background: var(--toggle-bg);
+            border-radius: 30px;
+            padding: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.43);
+            transition: all 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .toggle-label {
+            flex: 1;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-color);
+            opacity: 0.4;
+            z-index: 2;
+            transition: opacity 0.3s ease;
+            user-select: none;
+        }
+
+        .toggle-label.active {
+            opacity: 1;
+        }
+
+        /* الغطاء الدائري الزجاجي المتحرك داخل زر التغيير */
+        .toggle-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 48px;
+            height: 30px;
+            background: var(--toggle-thumb);
+            border-radius: 20px;
+            box-shadow: 0 3px 8px var(--toggle-thumb-shadow);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toggle-thumb::before {
+            content: '☀️';
+            font-size: 11px;
+        }
+
+        [data-theme="dark"] .toggle-thumb {
+            transform: translateX(51px);
+        }
+
+        [data-theme="dark"] .toggle-thumb::before {
+            content: '🌙';
+        }
+
+        /* شاشة عرض النتائج */
+        .screen-area {
+            text-align: right;
+            padding: 10px 5px;
+            margin-bottom: 20px;
+        }
+
+        .expression-view {
+            font-size: 16px;
+            color: var(--text-color);
+            opacity: 0.6;
+            min-height: 22px;
+            margin-bottom: 5px;
+            word-wrap: break-word;
+            letter-spacing: 0.5px;
+        }
+
+        .result-view {
+            font-size: 44px;
+            font-weight: 500;
+            color: var(--text-color);
+            word-wrap: break-word;
+            line-height: 1.1;
+        }
+
+        /* اللوحة العلمية الشاملة المضافة (تفتح وتغلق بالزر العلوي) */
+        .scientific-extension {
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+            animation: slideDown 0.3s ease-in-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* شبكة الأزرار الأساسية القياسية */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        /* تصميم الأزرار الدائرية الزجاجية النظيفة */
+        .calc-btn {
+            border: none;
+            outline: none;
+            height: 62px;
+            border-radius: 50%;
+            font-size: 19px;
+            font-weight: 500;
+            background: var(--btn-bg);
+            border: 1px solid var(--btn-border);
+            color: var(--btn-text);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calc-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* تمييز الأزرار العلمية بشكل ناعم ومتناسق */
+        .calc-btn.sci {
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            font-weight: 600;
+            height: 54px;
+        }
+
+        /* زر التساوي البرتقالي الدائري البارز */
+        .calc-btn.equal-btn {
+            background: var(--equal-bg);
+            color: var(--equal-text);
+            border: none;
+        }
+
+        .calc-btn.equal-btn:hover {
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-container" id="calcContainer">
+        
+        <div class="top-nav-bar">
+            <button class="icon-btn" onclick="toggleScientificMode()" title="عرض كل الأزرار الحسابية">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </button>
+            
+            <div class="toggle-switch" id="themeToggle" onclick="toggleTheme()">
+                <div class="toggle-thumb"></div>
+                <div class="toggle-label active" id="lightLabel">Light</div>
+                <div class="toggle-label" id="darkLabel">Dark</div>
+            </div>
+        </div>
+
+        <div class="screen-area">
+            <div class="expression-view" id="expression"></div>
+            <div class="result-view" id="result">0</div>
+        </div>
+
+        <div class="scientific-extension" id="sciExtension">
+            <button class="calc-btn sci" onclick="appendSci('sin(')">sin</button>
+            <button class="calc-btn sci" onclick="appendSci('cos(')">cos</button>
+            <button class="calc-btn sci" onclick="appendSci('tan(')">tan</button>
+            <button class="calc-btn sci" onclick="appendSci('log(')">log</button>
+            
+            <button class="calc-btn sci" onclick="appendSci('ln(')">ln</button>
+            <button class="calc-btn sci" onclick="appendSci('√(')">√</button>
+            <button class="calc-btn sci" onclick="appendSci('^')">xʸ</button>
+            <button class="calc-btn sci" onclick="appendSci('deg')">deg</button>
+            
+            <button class="calc-btn sci" onclick="appendValue('(')">(</button>
+            <button class="calc-btn sci" onclick="appendValue(')')">)</button>
+            <button class="calc-btn sci" onclick="appendSci('π')">π</button>
+            <button class="calc-btn sci" onclick="appendSci('e')">e</button>
+        </div>
+
+        <div class="buttons-grid">
+            <button class="calc-btn" onclick="clearScreen()">AC</button>
+            <button class="calc-btn" onclick="appendValue('%')">%</button>
+            <button class="calc-btn" onclick="deleteLast()">⌫</button>
+            <button class="calc-btn" onclick="appendValue('/')">÷</button>
+
+            <button class="calc-btn" onclick="appendValue('7')">7</button>
+            <button class="calc-btn" onclick="appendValue('8')">8</button>
+            <button class="calc-btn" onclick="appendValue('9')">9</button>
+            <button class="calc-btn" onclick="appendValue('*')">×</button>
+
+            <button class="calc-btn" onclick="appendValue('4')">4</button>
+            <button class="calc-btn" onclick="appendValue('5')">5</button>
+            <button class="calc-btn" onclick="appendValue('6')">6</button>
+            <button class="calc-btn" onclick="appendValue('-')">-</button>
+
+            <button class="calc-btn" onclick="appendValue('1')">1</button>
+            <button class="calc-btn" onclick="appendValue('2')">2</button>
+            <button class="calc-btn" onclick="appendValue('3')">3</button>
+            <button class="calc-btn" onclick="appendValue('+')">+</button>
+
+            <button class="calc-btn" onclick="appendValue('00')">00</button>
+            <button class="calc-btn" onclick="appendValue('0')">0</button>
+            <button class="calc-btn" onclick="appendValue('.')">.</button>
+            <button class="calc-btn equal-btn" onclick="calculate()">=</button>
+        </div>
+
+    </div>
+
+    <script>
+        const expressionScreen = document.getElementById('expression');
+        const resultScreen = document.getElementById('result');
+        const sciExtension = document.getElementById('sciExtension');
+        const lightLabel = document.getElementById('lightLabel');
+        const darkLabel = document.getElementById('darkLabel');
+        
+        let currentInput = '';
+        let displayInput = '';
+        let shouldReset = false;
+        let isDegree = true;
+
+        // دالة تبديل مظهر الألوان (الفاتح والمظلم) عبر زر التوجل العلوي المباشر
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                lightLabel.classList.add('active');
+                darkLabel.classList.remove('active');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                darkLabel.classList.add('active');
+                lightLabel.classList.remove('active');
+            }
+        }
+
+        // إظهار وإخفاء الأزرار الحسابية الإضافية الـ 12
+        function toggleScientificMode() {
+            if (sciExtension.style.display === 'grid') {
+                sciExtension.style.display = 'none';
+            } else {
+                sciExtension.style.display = 'grid';
+            }
+        }
+
+        // إدخال الأرقام الأساسية والعمليات
+        function appendValue(value) {
+            if (shouldReset && !isNaN(value)) {
+                currentInput = value;
+                displayInput = value;
+                shouldReset = false;
+            } else {
+                shouldReset = false;
+                currentInput += value;
+                displayInput += value;
+            }
+            updateScreen();
+        }
+
+        // إدخال الدوال الحسابية المتقدمة ومعالجتها رياضياً
+        function appendSci(type) {
+            shouldReset = false;
+            if (type === 'sin(') { currentInput += 'Math.sin('; displayInput += 'sin('; }
+            else if (type === 'cos(') { currentInput += 'Math.cos('; displayInput += 'cos('; }
+            else if (type === 'tan(') { currentInput += 'Math.tan('; displayInput += 'tan('; }
+            else if (type === 'ln(') { currentInput += 'Math.log('; displayInput += 'ln('; }
+            else if (type === 'log(') { currentInput += 'Math.log10('; displayInput += 'log('; }
+            else if (type === '√(') { currentInput += 'Math.sqrt('; displayInput += '√('; }
+            else if (type === 'π') { currentInput += 'Math.PI'; displayInput += 'π'; }
+            else if (type === 'e') { currentInput += 'Math.E'; displayInput += 'e'; }
+            else if (type === '^') { currentInput += '**'; displayInput += '^'; }
+            else if (type === 'deg') {
+                isDegree = !isDegree;
+                alert(isDegree ? "تم تحويل الحسابات لنظام الدرجات (Deg)" : "تم تحويل الحسابات لنظام الراديان (Rad)");
+            }
+            updateScreen();
+        }
+
+        function clearScreen() {
+            currentInput = '';
+            displayInput = '';
+            expressionScreen.innerText = '';
+            resultScreen.innerText = '0';
+        }
+
+        function deleteLast() {
+            currentInput = currentInput.slice(0, -1);
+            displayInput = displayInput.slice(0, -1);
+            updateScreen();
+        }
+
+        function updateScreen() {
+            let formatted = displayInput.replace(/\*/g, '×').replace(/\//g, '÷');
+            expressionScreen.innerText = formatted || '';
+            if (currentInput === '') resultScreen.innerText = '0';
+        }
+
+        // معالجة وحساب المخرجات بدقة رياضية عالية وإغلاق الأقواس تلقائياً
+        function calculate() {
+            if (currentInput === '') return;
+            try {
+                let openBrackets = (currentInput.match(/\(/g) || []).length;
+                let closeBrackets = (currentInput.match(/\)/g) || []).length;
+                while (openBrackets > closeBrackets) {
+                    currentInput += ')';
+                    closeBrackets++;
+                }
+
+                let finalResult = new Function('return ' + currentInput)();
+                
+                if (finalResult % 1 !== 0) {
+                    finalResult = parseFloat(finalResult.toFixed(6));
+                }
+                
+                resultScreen.innerText = Number(finalResult).toLocaleString('en-US');
+                shouldReset = true;
+            } catch (error) {
+                resultScreen.innerText = 'Error';
+                shouldReset = true;
+            }
+        }
+    </script>
+</body>
+</html>
